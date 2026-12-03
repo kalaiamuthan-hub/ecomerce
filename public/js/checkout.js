@@ -171,19 +171,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btn = document.getElementById('place-whatsapp-btn');
     btn.disabled = true;
-    btn.textContent = 'Preparing WhatsApp Order...';
+    btn.textContent = 'Saving Order to Firestore...';
 
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: checkoutMode, customer, items })
+      await window.VoltFirebaseReady;
+      const normalizedItems = items.map((item) => {
+        const qty = Math.max(1, parseInt(item.quantity, 10) || 1);
+        const price = Math.max(0, Number(item.price) || 0);
+        return {
+          id: String(item.id || ''),
+          name: String(item.name || ''),
+          variant: item.variant ? String(item.variant) : '',
+          quantity: qty,
+          price,
+          subtotal: Math.round(qty * price * 100) / 100
+        };
       });
-      const order = await res.json();
-      if (!res.ok) {
-        alert(order.error || 'Could not create order.');
-        return;
-      }
+      const totalItems = normalizedItems.reduce((s, i) => s + i.quantity, 0);
+      const grandTotal = Math.round(normalizedItems.reduce((s, i) => s + i.subtotal, 0) * 100) / 100;
+
+      const order = await window.VoltFirebase.createOrder({
+        mode: checkoutMode,
+        customer,
+        items: normalizedItems,
+        totalItems,
+        grandTotal
+      });
 
       const message = buildWhatsAppMessage(order);
       const shopNumber = String(window.VoltBazaar.settings.whatsappNumber || '919876543210').replace(/\D/g, '');
@@ -200,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     } catch (err) {
       console.error('Checkout error:', err);
-      alert('Network error while preparing order.');
+      alert(err.message || 'Could not save order.');
     } finally {
       btn.disabled = false;
       btn.textContent = 'Place Order via WhatsApp';

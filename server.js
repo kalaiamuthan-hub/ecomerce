@@ -4,6 +4,7 @@ const express = require('express');
 const { ensureAdminSeeded } = require('./src/utils/auth');
 const publicRoutes = require('./src/routes/public');
 const adminRoutes = require('./src/routes/admin');
+const cloudRoutes = require('./src/routes/cloudinary');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,6 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/api', cloudRoutes);
 app.use('/api', publicRoutes);
 app.use('/api/admin', adminRoutes);
 

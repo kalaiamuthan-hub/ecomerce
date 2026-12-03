@@ -48,18 +48,15 @@ function renderBanner() {
 
 async function initHomePage() {
   try {
-    const [catRes, brandRes, bannerRes, prodRes] = await Promise.all([
-      fetch('/api/categories'),
-      fetch('/api/brands'),
-      fetch('/api/banners'),
-      fetch('/api/products?sort=newest')
+    await window.VoltFirebaseReady;
+    const [categories, brands, banners, allProducts] = await Promise.all([
+      window.VoltFirebase.getCategories(),
+      window.VoltFirebase.getBrands(),
+      window.VoltFirebase.getBanners(true),
+      window.VoltFirebase.getProducts({ sort: 'newest' })
     ]);
 
-    const categories = await catRes.json();
-    const brands = await brandRes.json();
-    activeBanners = await bannerRes.json();
-    const allProducts = await prodRes.json();
-
+    activeBanners = banners;
     renderBanner();
     if (activeBanners.length > 1) {
       setInterval(() => {
@@ -70,7 +67,6 @@ async function initHomePage() {
 
     const esc = window.VoltBazaar.escapeHtml;
 
-    // Category Ribbon & Grid
     const ribbon = document.getElementById('category-ribbon-list');
     const catGrid = document.getElementById('categories-grid');
     if (ribbon) {
@@ -94,7 +90,6 @@ async function initHomePage() {
         .join('');
     }
 
-    // Trending, Featured, Recent
     const trendingList = allProducts.filter((p) => p.trending).slice(0, 4);
     const featuredList = allProducts.filter((p) => p.featured).slice(0, 8);
     const recentList = allProducts.slice(0, 4);
@@ -114,7 +109,6 @@ async function initHomePage() {
     renderSection('featured-grid', featuredList);
     renderSection('recent-grid', recentList);
 
-    // Brands
     const brandsGrid = document.getElementById('brands-grid');
     if (brandsGrid) {
       brandsGrid.innerHTML = brands

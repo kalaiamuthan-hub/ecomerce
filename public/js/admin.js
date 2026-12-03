@@ -5,20 +5,6 @@ let adminBanners = [];
 let adminOrders = [];
 let currentUploadedImages = [];
 
-async function checkAdminAuth() {
-  try {
-    const res = await fetch('/api/admin/me');
-    if (res.ok) {
-      showDashboard();
-      await loadDashboardData();
-    } else {
-      showLogin();
-    }
-  } catch {
-    showLogin();
-  }
-}
-
 function showLogin() {
   document.getElementById('admin-login-section').style.display = 'block';
   document.getElementById('admin-dashboard-section').style.display = 'none';
@@ -32,31 +18,27 @@ function showDashboard() {
 }
 
 async function loadDashboardData() {
-  const [ovRes, prodRes, catRes, brandRes, bnrRes, ordRes, setRes] = await Promise.all([
-    fetch('/api/admin/overview'),
-    fetch('/api/products'),
-    fetch('/api/categories'),
-    fetch('/api/brands'),
-    fetch('/api/admin/banners'),
-    fetch('/api/admin/orders'),
-    fetch('/api/settings')
+  await window.VoltFirebaseReady;
+  const [products, categories, brands, banners, orders, settings] = await Promise.all([
+    window.VoltFirebase.getProducts(),
+    window.VoltFirebase.getCategories(),
+    window.VoltFirebase.getBrands(),
+    window.VoltFirebase.getBanners(false),
+    window.VoltFirebase.getOrders(),
+    window.VoltFirebase.getSettings()
   ]);
 
-  if (ovRes.status === 401) { showLogin(); return; }
+  adminProducts = products;
+  adminCategories = categories;
+  adminBrands = brands;
+  adminBanners = banners;
+  adminOrders = orders;
 
-  const ov = await ovRes.json();
-  adminProducts = await prodRes.json();
-  adminCategories = await catRes.json();
-  adminBrands = await brandRes.json();
-  adminBanners = await bnrRes.json();
-  adminOrders = await ordRes.json();
-  const settings = await setRes.json();
-
-  document.getElementById('stat-products').textContent = ov.totalProducts;
-  document.getElementById('stat-categories').textContent = ov.totalCategories;
-  document.getElementById('stat-brands').textContent = ov.totalBrands;
-  document.getElementById('stat-banners').textContent = ov.totalBanners;
-  document.getElementById('stat-orders').textContent = ov.totalOrders;
+  document.getElementById('stat-products').textContent = products.length;
+  document.getElementById('stat-categories').textContent = categories.length;
+  document.getElementById('stat-brands').textContent = brands.length;
+  document.getElementById('stat-banners').textContent = banners.length;
+  document.getElementById('stat-orders').textContent = orders.length;
 
   populateProductSelects();
   renderAdminProducts();
@@ -88,8 +70,8 @@ function renderAdminProducts() {
   tbody.innerHTML = list.length
     ? list.map((p) => `
         <tr>
-          <td><img src="${esc((p.images && p.images[0]) || '/images/products/placeholder.svg')}" alt="" style="width:46px; height:40px; object-fit:cover; border-radius:4px;" /></td>
-          <td><strong>${esc(p.name)}</strong><div style="font-size:0.75rem; color:var(--slate-500);">${esc(p.id)}</div></td>
+          <td><img src="${esc(window.VoltBazaar.getImageUrl(p.images && p.images[0]))}" alt="" style="width:46px; height:40px; object-fit:cover; border-radius:4px;" /></td>
+          <td><strong>${esc(p.name)}</strong><div style="font-size:0.75rem; color:var(--slate-500);">${esc(p.id)} &bull; Stock: ${p.stock ?? 0}</div></td>
           <td>${esc(p.category)}</td>
           <td>${esc(p.brand)}</td>
           <td><strong>${window.VoltBazaar.formatPrice(p.price)}</strong></td>
@@ -134,15 +116,9 @@ function renderAdminOrders() {
 
   tbody.querySelectorAll('[data-order-status]').forEach((sel) => {
     sel.addEventListener('change', async () => {
-      const res = await fetch(`/api/admin/orders/${encodeURIComponent(sel.dataset.orderStatus)}/status`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: sel.value })
-      });
-      if (res.ok) {
-        window.VoltBazaar.showToast('Order status updated');
-        await loadDashboardData();
-      }
+      await window.VoltFirebase.updateOrderStatus(sel.dataset.orderStatus, sel.value);
+      window.VoltBazaar.showToast('Order status updated in Firestore');
+      await loadDashboardData();
     });
   });
 }
@@ -161,8 +137,9 @@ function renderAdminBanners() {
   `).join('');
   el.querySelectorAll('[data-del-bnr]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/admin/banners/${encodeURIComponent(btn.dataset.delBnr)}`, { method: 'DELETE' });
-      if (res.ok) { window.VoltBazaar.showToast('Banner deleted'); await loadDashboardData(); }
+      await window.VoltFirebase.deleteBanner(btn.dataset.delBnr);
+      window.VoltBazaar.showToast('Banner deleted');
+      await loadDashboardData();
     });
   });
 }
@@ -177,8 +154,8 @@ function renderAdminCategories() {
   `).join('');
   el.querySelectorAll('[data-del-cat]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/admin/categories/${encodeURIComponent(btn.dataset.delCat)}`, { method: 'DELETE' });
-      if (res.ok) await loadDashboardData();
+      await window.VoltFirebase.deleteCategory(btn.dataset.delCat);
+      await loadDashboardData();
     });
   });
 }
@@ -193,8 +170,8 @@ function renderAdminBrands() {
   `).join('');
   el.querySelectorAll('[data-del-brand]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/admin/brands/${encodeURIComponent(btn.dataset.delBrand)}`, { method: 'DELETE' });
-      if (res.ok) await loadDashboardData();
+      await window.VoltFirebase.deleteBrand(btn.dataset.delBrand);
+      await loadDashboardData();
     });
   });
 }
@@ -202,15 +179,23 @@ function renderAdminBrands() {
 function renderImagePreview() {
   const preview = document.getElementById('prod-image-preview');
   const esc = window.VoltBazaar.escapeHtml;
-  preview.innerHTML = currentUploadedImages.map((url, idx) => `
-    <div style="position:relative; width:70px; height:58px; border:1px solid var(--slate-300); border-radius:4px; overflow:hidden;">
-      <img src="${esc(url)}" style="width:100%; height:100%; object-fit:cover;" />
-      <button type="button" data-rm-img="${idx}" style="position:absolute; top:1px; right:1px; background:var(--danger); color:#fff; border:none; border-radius:50%; width:18px; height:18px; font-size:11px; cursor:pointer;">&times;</button>
-    </div>
-  `).join('');
+  preview.innerHTML = currentUploadedImages.map((imgEntry, idx) => {
+    const url = window.VoltBazaar.getImageUrl(imgEntry);
+    return `
+      <div style="position:relative; width:70px; height:58px; border:1px solid var(--slate-300); border-radius:4px; overflow:hidden;">
+        <img src="${esc(url)}" style="width:100%; height:100%; object-fit:cover;" />
+        <button type="button" data-rm-img="${idx}" style="position:absolute; top:1px; right:1px; background:var(--danger); color:#fff; border:none; border-radius:50%; width:18px; height:18px; font-size:11px; cursor:pointer;">&times;</button>
+      </div>
+    `;
+  }).join('');
+
   preview.querySelectorAll('[data-rm-img]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentUploadedImages.splice(parseInt(btn.dataset.rmImg, 10), 1);
+    btn.addEventListener('click', async () => {
+      const idx = parseInt(btn.dataset.rmImg, 10);
+      const removed = currentUploadedImages.splice(idx, 1)[0];
+      if (removed && typeof removed === 'object' && removed.publicId) {
+        try { await window.VoltFirebase.deleteCloudinaryImage(removed.publicId); } catch {}
+      }
       renderImagePreview();
     });
   });
@@ -222,6 +207,7 @@ function openAddProduct() {
   document.getElementById('prod-name').value = '';
   document.getElementById('prod-price').value = '';
   document.getElementById('prod-mrp').value = '';
+  document.getElementById('prod-stock').value = '25';
   document.getElementById('prod-variants').value = '';
   document.getElementById('prod-availability').value = 'In Stock';
   document.getElementById('prod-featured').checked = false;
@@ -242,6 +228,7 @@ function openEditProduct(id) {
   document.getElementById('prod-name').value = p.name;
   document.getElementById('prod-price').value = p.price;
   document.getElementById('prod-mrp').value = p.mrpPrice || '';
+  document.getElementById('prod-stock').value = p.stock ?? 25;
   document.getElementById('prod-category').value = p.category;
   document.getElementById('prod-brand').value = p.brand;
   document.getElementById('prod-variants').value = Array.isArray(p.variants) ? p.variants.join(', ') : '';
@@ -258,12 +245,29 @@ function openEditProduct(id) {
 
 async function deleteProduct(id) {
   if (!confirm(`Delete product ${id}?`)) return;
-  const res = await fetch(`/api/admin/products/${encodeURIComponent(id)}`, { method: 'DELETE' });
-  if (res.ok) { window.VoltBazaar.showToast('Product deleted'); await loadDashboardData(); }
+  const prod = adminProducts.find((p) => p.id === id);
+  if (prod && Array.isArray(prod.images)) {
+    for (const img of prod.images) {
+      if (img && typeof img === 'object' && img.publicId) {
+        try { await window.VoltFirebase.deleteCloudinaryImage(img.publicId); } catch {}
+      }
+    }
+  }
+  await window.VoltFirebase.deleteProduct(id);
+  window.VoltBazaar.showToast('Product deleted from Firestore');
+  await loadDashboardData();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  checkAdminAuth();
+document.addEventListener('DOMContentLoaded', async () => {
+  await window.VoltFirebaseReady;
+  window.VoltFirebase.onAdminAuth(async (adminUser) => {
+    if (adminUser) {
+      showDashboard();
+      await loadDashboardData();
+    } else {
+      showLogin();
+    }
+  });
 
   document.querySelectorAll('.admin-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -276,25 +280,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        username: document.getElementById('login-username').value.trim(),
-        password: document.getElementById('login-password').value
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      document.getElementById('login-error').textContent = data.error || 'Login failed.';
-      return;
+    const errEl = document.getElementById('login-error');
+    errEl.textContent = '';
+    try {
+      await window.VoltFirebase.signInAdmin(
+        document.getElementById('login-username').value.trim(),
+        document.getElementById('login-password').value
+      );
+    } catch (err) {
+      errEl.textContent = err.message || 'Login failed.';
     }
-    showDashboard();
-    await loadDashboardData();
   });
 
   document.getElementById('admin-logout-btn').addEventListener('click', async () => {
-    await fetch('/api/admin/logout', { method: 'POST' });
+    await window.VoltFirebase.signOutAdmin();
     showLogin();
   });
 
@@ -305,121 +304,102 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('admin-search').addEventListener('input', renderAdminProducts);
 
   document.getElementById('prod-image-upload').addEventListener('change', async (e) => {
-    const files = e.target.files;
-    if (!files || !files.length) return;
-    const fd = new FormData();
-    for (const f of files) fd.append('images', f);
-    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
-    const data = await res.json();
-    if (res.ok) {
-      currentUploadedImages = [...currentUploadedImages, ...data.urls];
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const errEl = document.getElementById('prod-form-error');
+    errEl.textContent = '';
+    try {
+      window.VoltBazaar.showToast('Uploading to Cloudinary...');
+      const uploaded = await window.VoltFirebase.uploadImagesToCloudinary(files);
+      currentUploadedImages = [...currentUploadedImages, ...uploaded];
       renderImagePreview();
-      window.VoltBazaar.showToast('Image uploaded');
-    } else {
-      document.getElementById('prod-form-error').textContent = data.error || 'Upload failed';
+      window.VoltBazaar.showToast('Image(s) uploaded to Cloudinary');
+    } catch (err) {
+      errEl.textContent = err.message || 'Upload failed';
     }
   });
 
   document.getElementById('product-crud-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const errEl = document.getElementById('prod-form-error');
+    errEl.textContent = '';
+
     const id = document.getElementById('prod-id').value;
     const specs = {};
     document.getElementById('prod-specs').value.trim().split('\n').forEach((line) => {
       const idx = line.indexOf(':');
       if (idx > 0) specs[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
     });
-    const variants = document.getElementById('prod-variants').value
-      .split(',').map((v) => v.trim()).filter(Boolean);
+    const variants = document.getElementById('prod-variants').value.split(',').map((v) => v.trim()).filter(Boolean);
+    const images = currentUploadedImages.length ? currentUploadedImages : ['/images/products/placeholder.svg'];
 
-    const payload = {
-      name: document.getElementById('prod-name').value.trim(),
-      price: Number(document.getElementById('prod-price').value),
-      mrpPrice: document.getElementById('prod-mrp').value ? Number(document.getElementById('prod-mrp').value) : null,
-      category: document.getElementById('prod-category').value,
-      brand: document.getElementById('prod-brand').value,
-      variants,
-      availability: document.getElementById('prod-availability').value,
-      featured: document.getElementById('prod-featured').checked,
-      trending: document.getElementById('prod-trending').checked,
-      description: document.getElementById('prod-description').value.trim(),
-      images: currentUploadedImages,
-      specs
-    };
-
-    const res = await fetch(id ? `/api/admin/products/${encodeURIComponent(id)}` : '/api/admin/products', {
-      method: id ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      document.getElementById('prod-form-error').textContent = data.error || 'Save failed';
-      return;
+    try {
+      await window.VoltFirebase.saveProduct(id || null, {
+        name: document.getElementById('prod-name').value.trim(),
+        price: Number(document.getElementById('prod-price').value),
+        mrpPrice: document.getElementById('prod-mrp').value ? Number(document.getElementById('prod-mrp').value) : null,
+        stock: Math.max(0, parseInt(document.getElementById('prod-stock').value, 10) || 0),
+        category: document.getElementById('prod-category').value,
+        brand: document.getElementById('prod-brand').value,
+        variants,
+        availability: document.getElementById('prod-availability').value,
+        featured: document.getElementById('prod-featured').checked,
+        trending: document.getElementById('prod-trending').checked,
+        description: document.getElementById('prod-description').value.trim(),
+        images,
+        specs
+      });
+      document.getElementById('product-form-panel').style.display = 'none';
+      window.VoltBazaar.showToast(id ? 'Product updated in Firestore' : 'Product added to Firestore');
+      await loadDashboardData();
+    } catch (err) {
+      errEl.textContent = err.message || 'Save failed';
     }
-    document.getElementById('product-form-panel').style.display = 'none';
-    window.VoltBazaar.showToast(id ? 'Product updated' : 'Product added');
-    await loadDashboardData();
   });
 
   document.getElementById('add-banner-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/banners', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        title: document.getElementById('bnr-title').value.trim(),
-        badge: document.getElementById('bnr-badge').value.trim(),
-        subtitle: document.getElementById('bnr-subtitle').value.trim(),
-        ctaText: document.getElementById('bnr-cta').value.trim(),
-        ctaLink: document.getElementById('bnr-link').value.trim()
-      })
+    await window.VoltFirebase.addBanner({
+      title: document.getElementById('bnr-title').value.trim(),
+      badge: document.getElementById('bnr-badge').value.trim(),
+      subtitle: document.getElementById('bnr-subtitle').value.trim(),
+      ctaText: document.getElementById('bnr-cta').value.trim(),
+      ctaLink: document.getElementById('bnr-link').value.trim(),
+      image: '/images/hero-electrical.jpg',
+      active: true
     });
-    if (res.ok) {
-      e.target.reset();
-      window.VoltBazaar.showToast('Banner added');
-      await loadDashboardData();
-    }
+    e.target.reset();
+    window.VoltBazaar.showToast('Banner added');
+    await loadDashboardData();
   });
 
   document.getElementById('add-category-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = document.getElementById('new-category-name');
-    const res = await fetch('/api/admin/categories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: input.value.trim() })
-    });
-    if (res.ok) { input.value = ''; await loadDashboardData(); }
+    await window.VoltFirebase.addCategory(input.value.trim());
+    input.value = '';
+    await loadDashboardData();
   });
 
   document.getElementById('add-brand-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = document.getElementById('new-brand-name');
-    const res = await fetch('/api/admin/brands', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: input.value.trim() })
-    });
-    if (res.ok) { input.value = ''; await loadDashboardData(); }
+    await window.VoltFirebase.addBrand(input.value.trim());
+    input.value = '';
+    await loadDashboardData();
   });
 
   document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/settings', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        whatsappNumber: document.getElementById('set-whatsapp').value.trim(),
-        shopName: document.getElementById('set-shop-name').value.trim(),
-        phone: document.getElementById('set-phone').value.trim(),
-        email: document.getElementById('set-email').value.trim(),
-        address: document.getElementById('set-address').value.trim(),
-        businessHours: document.getElementById('set-hours').value.trim()
-      })
+    await window.VoltFirebase.updateSettings({
+      whatsappNumber: document.getElementById('set-whatsapp').value.replace(/\D/g, ''),
+      shopName: document.getElementById('set-shop-name').value.trim(),
+      phone: document.getElementById('set-phone').value.trim(),
+      email: document.getElementById('set-email').value.trim(),
+      address: document.getElementById('set-address').value.trim(),
+      businessHours: document.getElementById('set-hours').value.trim()
     });
-    if (res.ok) {
-      window.VoltBazaar.showToast('Settings saved');
-      await window.VoltBazaar.loadSettings();
-    }
+    window.VoltBazaar.showToast('Settings saved in Firestore');
+    await window.VoltBazaar.loadSettings();
   });
 });

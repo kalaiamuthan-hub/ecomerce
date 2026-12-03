@@ -1,6 +1,13 @@
 const CART_KEY = 'voltbazaar_cart_v1';
 const BUYNOW_KEY = 'voltbazaar_buynow_v1';
 
+window.VoltFirebaseReady = import('/js/firebase-client.js');
+
+function getImageUrl(imgEntry) {
+  if (!imgEntry) return '/images/products/placeholder.svg';
+  return typeof imgEntry === 'string' ? imgEntry : (imgEntry.url || '/images/products/placeholder.svg');
+}
+
 window.VoltBazaar = {
   settings: {
     shopName: 'VoltBazaar Electricals',
@@ -12,11 +19,16 @@ window.VoltBazaar = {
     businessHours: 'Mon - Sat: 9:00 AM - 8:30 PM'
   },
 
+  getImageUrl,
+
   async loadSettings() {
     try {
-      const res = await fetch('/api/settings');
-      if (res.ok) this.settings = await res.json();
-    } catch {}
+      await window.VoltFirebaseReady;
+      const data = await window.VoltFirebase.getSettings();
+      if (data && data.shopName) this.settings = { ...this.settings, ...data };
+    } catch (err) {
+      console.error('Settings load error:', err);
+    }
     document.querySelectorAll('[data-shop-name]').forEach((el) => {
       el.textContent = this.settings.shopName || 'VoltBazaar Electricals';
     });
@@ -49,6 +61,7 @@ window.VoltBazaar = {
     const chosenVariant = variant || (product.variants && product.variants[0]) || '';
     const cart = this.getCart();
     const existing = cart.find((item) => item.id === product.id && (item.variant || '') === chosenVariant);
+    const primaryImg = getImageUrl(product.images && product.images[0]);
     if (existing) {
       existing.quantity += quantity;
       existing.price = Number(product.price);
@@ -59,7 +72,7 @@ window.VoltBazaar = {
         brand: product.brand || '',
         variant: chosenVariant,
         price: Number(product.price),
-        image: (product.images && product.images[0]) || '/images/products/placeholder.svg',
+        image: primaryImg,
         quantity
       });
     }
@@ -84,7 +97,6 @@ window.VoltBazaar = {
     this.saveCart(cart);
   },
 
-  // Buy Now uses isolated storage so it NEVER mixes with existing cart items
   startBuyNow(product, qty = 1, variant = '') {
     if (!product || !product.id) return;
     const chosenVariant = variant || (product.variants && product.variants[0]) || '';
@@ -94,7 +106,7 @@ window.VoltBazaar = {
       brand: product.brand || '',
       variant: chosenVariant,
       price: Number(product.price),
-      image: (product.images && product.images[0]) || '/images/products/placeholder.svg',
+      image: getImageUrl(product.images && product.images[0]),
       quantity: Math.max(1, parseInt(qty, 10) || 1)
     };
     localStorage.setItem(BUYNOW_KEY, JSON.stringify([item]));
@@ -150,7 +162,7 @@ window.VoltBazaar = {
 
   renderProductCard(p) {
     const esc = this.escapeHtml;
-    const img = (p.images && p.images[0]) || '/images/products/placeholder.svg';
+    const img = getImageUrl(p.images && p.images[0]);
     const badgeClass = this.availabilityBadgeClass(p.availability);
     const hasDiscount = p.mrpPrice && Number(p.mrpPrice) > Number(p.price);
     const pctOff = hasDiscount ? Math.round(((p.mrpPrice - p.price) / p.mrpPrice) * 100) : 0;

@@ -8,9 +8,11 @@ async function initProductsPage() {
   const clearBtn = document.getElementById('clear-filters-btn');
 
   try {
-    const [catRes, brandRes] = await Promise.all([fetch('/api/categories'), fetch('/api/brands')]);
-    const categories = await catRes.json();
-    const brands = await brandRes.json();
+    await window.VoltFirebaseReady;
+    const [categories, brands] = await Promise.all([
+      window.VoltFirebase.getCategories(),
+      window.VoltFirebase.getBrands()
+    ]);
 
     categories.forEach((c) => {
       const opt = document.createElement('option');
@@ -62,15 +64,9 @@ async function fetchAndRenderProducts() {
   const grid = document.getElementById('products-grid');
   const countEl = document.getElementById('results-count');
 
-  const query = new URLSearchParams();
-  if (search) query.set('search', search);
-  if (category && category !== 'all') query.set('category', category);
-  if (brand && brand !== 'all') query.set('brand', brand);
-  if (sort) query.set('sort', sort);
-
   try {
-    const res = await fetch(`/api/products?${query.toString()}`);
-    currentProducts = await res.json();
+    await window.VoltFirebaseReady;
+    currentProducts = await window.VoltFirebase.getProducts({ search, category, brand, sort });
     countEl.textContent = `Showing ${currentProducts.length} product${currentProducts.length === 1 ? '' : 's'}`;
 
     if (currentProducts.length === 0) {

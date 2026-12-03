@@ -9,13 +9,15 @@ async function initProductDetail() {
   }
 
   try {
-    const res = await fetch(`/api/products/${encodeURIComponent(id)}`);
-    if (!res.ok) throw new Error('Not found');
-    const product = await res.json();
+    await window.VoltFirebaseReady;
+    const product = await window.VoltFirebase.getProductById(id);
+    if (!product) throw new Error('Not found');
+
     document.title = `${product.name} — VoltBazaar Electricals`;
 
     const esc = window.VoltBazaar.escapeHtml;
-    const images = product.images && product.images.length ? product.images : ['/images/products/placeholder.svg'];
+    const rawImages = product.images && product.images.length ? product.images : ['/images/products/placeholder.svg'];
+    const images = rawImages.map((img) => window.VoltBazaar.getImageUrl(img));
     const badgeClass = window.VoltBazaar.availabilityBadgeClass(product.availability);
     const hasDiscount = product.mrpPrice && Number(product.mrpPrice) > Number(product.price);
     const pctOff = hasDiscount ? Math.round(((product.mrpPrice - product.price) / product.mrpPrice) * 100) : 0;
