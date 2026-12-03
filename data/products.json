@@ -1,0 +1,609 @@
+[
+  {
+    "id": "EL-1001",
+    "name": "6A 1-Way Electrical Switch",
+    "category": "Switches",
+    "categoryId": "switches",
+    "brand": "Anchor",
+    "price": 45,
+    "mrpPrice": 60,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "White",
+      "Ivory"
+    ],
+    "description": "Heavy-duty 6A 240V 1-way electrical switch with fire-retardant polycarbonate housing and silver-alloy contacts for spark-free operation.",
+    "images": [
+      "/images/products/switch-6a.svg",
+      "/images/products/modular-switch.svg"
+    ],
+    "specs": {
+      "Current Rating": "6A",
+      "Voltage": "240V AC",
+      "Material": "Polycarbonate",
+      "Warranty": "5 Years"
+    },
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "EL-1002",
+    "name": "8-Module Surface Switch Board",
+    "category": "Switch Boards",
+    "categoryId": "switch-boards",
+    "brand": "GM Modular",
+    "price": 320,
+    "mrpPrice": 410,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "6 Module",
+      "8 Module",
+      "12 Module"
+    ],
+    "description": "Precision-molded surface-mounted switch board with glossy white finish, brass mounting inserts, and shockproof ABS back box.",
+    "images": [
+      "/images/products/switch-board.svg"
+    ],
+    "specs": {
+      "Modules": "8 Module",
+      "Mounting": "Surface / Concealed",
+      "Material": "High-Impact ABS"
+    },
+    "createdAt": "2026-12-01T10:05:00.000Z",
+    "updatedAt": "2026-12-01T10:05:00.000Z"
+  },
+  {
+    "id": "EL-1003",
+    "name": "16A Modular Power Switch with Indicator",
+    "category": "Modular Switches",
+    "categoryId": "modular-switches",
+    "brand": "Legrand",
+    "price": 145,
+    "mrpPrice": 185,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "16A White",
+      "16A Matte Black"
+    ],
+    "description": "Sleek 16A 1-way modular switch featuring a soft LED indicator, silent rocker mechanism, and shrouded terminals.",
+    "images": [
+      "/images/products/modular-switch.svg",
+      "/images/products/switch-6a.svg"
+    ],
+    "specs": {
+      "Current Rating": "16A",
+      "Module Size": "1M",
+      "Indicator": "Soft LED",
+      "Standard": "IS 3854"
+    },
+    "createdAt": "2026-12-01T10:10:00.000Z",
+    "updatedAt": "2026-12-01T10:10:00.000Z"
+  },
+  {
+    "id": "EL-1004",
+    "name": "6A/16A Combined Modular Socket",
+    "category": "Sockets",
+    "categoryId": "sockets",
+    "brand": "Havells",
+    "price": 180,
+    "mrpPrice": 230,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "2M White",
+      "2M Grey"
+    ],
+    "description": "Universal 6A/16A 3-pin modular power socket with child-safety shutters and heavy-gauge phosphor bronze contact sleeves.",
+    "images": [
+      "/images/products/socket.svg"
+    ],
+    "specs": {
+      "Current Rating": "6A / 16A",
+      "Module Size": "2M",
+      "Safety": "Child Safety Shutter"
+    },
+    "createdAt": "2026-12-01T10:15:00.000Z",
+    "updatedAt": "2026-12-01T10:15:00.000Z"
+  },
+  {
+    "id": "EL-1005",
+    "name": "1.5 sq.mm FR PVC Copper Wire (90m Coil)",
+    "category": "Wires & Cables",
+    "categoryId": "wires-cables",
+    "brand": "Finolex",
+    "price": 1650,
+    "mrpPrice": 1950,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "Red",
+      "Black",
+      "Blue",
+      "Yellow",
+      "Green"
+    ],
+    "description": "99.97% pure electrolytic copper conductor insulated with flame-retardant (FR) PVC compound for lighting and socket circuits.",
+    "images": [
+      "/images/products/wire-coil.svg"
+    ],
+    "specs": {
+      "Cross Section": "1.5 sq.mm",
+      "Length": "90 Meters",
+      "Voltage Grade": "1100V"
+    },
+    "createdAt": "2026-12-01T10:20:00.000Z",
+    "updatedAt": "2026-12-01T10:20:00.000Z"
+  },
+  {
+    "id": "EL-1006",
+    "name": "12W Cool Daylight LED Bulb (B22)",
+    "category": "LED Lights",
+    "categoryId": "led-lights",
+    "brand": "Philips",
+    "price": 135,
+    "mrpPrice": 175,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": false,
+    "variants": [
+      "9W",
+      "12W",
+      "15W"
+    ],
+    "description": "High-lumen 12W B22 LED bulb with 6500K cool daylight output, 2.5kV surge protection, and flicker-free optics.",
+    "images": [
+      "/images/products/led-bulb.svg"
+    ],
+    "specs": {
+      "Wattage": "12W",
+      "Color Temp": "6500K",
+      "Base": "B22 Bayonet",
+      "Luminous Flux": "1200 lm"
+    },
+    "createdAt": "2026-12-01T10:25:00.000Z",
+    "updatedAt": "2026-12-01T10:25:00.000Z"
+  },
+  {
+    "id": "EL-1007",
+    "name": "32A Double Pole MCB C-Curve (10kA)",
+    "category": "MCB & Circuit Breakers",
+    "categoryId": "mcb-circuit-breakers",
+    "brand": "Schneider",
+    "price": 490,
+    "mrpPrice": 620,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "16A DP",
+      "25A DP",
+      "32A DP"
+    ],
+    "description": "DIN-rail mountable 32A Double Pole C-Curve Miniature Circuit Breaker with 10kA breaking capacity and trip-free mechanism.",
+    "images": [
+      "/images/products/mcb-breaker.svg"
+    ],
+    "specs": {
+      "Poles": "Double Pole (2P)",
+      "Rated Current": "32A",
+      "Breaking Capacity": "10kA",
+      "Curve": "C-Curve"
+    },
+    "createdAt": "2026-12-01T10:30:00.000Z",
+    "updatedAt": "2026-12-01T10:30:00.000Z"
+  },
+  {
+    "id": "EL-1008",
+    "name": "16A Heavy Duty 3-Pin Top Plug",
+    "category": "Plugs & Holders",
+    "categoryId": "plugs-holders",
+    "brand": "Anchor",
+    "price": 75,
+    "mrpPrice": 95,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": true,
+    "variants": [
+      "6A 3-Pin",
+      "16A 3-Pin"
+    ],
+    "description": "Unbreakable polycarbonate 16A 3-pin top plug with solid brass pins and internal cord grip for geysers and ACs.",
+    "images": [
+      "/images/products/plug-holder.svg"
+    ],
+    "specs": {
+      "Current Rating": "16A",
+      "Pins": "Solid Brass",
+      "Voltage": "240V AC"
+    },
+    "createdAt": "2026-12-01T10:35:00.000Z",
+    "updatedAt": "2026-12-01T10:35:00.000Z"
+  },
+  {
+    "id": "EL-1009",
+    "name": "PVC Insulation Electrical Tape (Pack of 5)",
+    "category": "Electrical Accessories",
+    "categoryId": "electrical-accessories",
+    "brand": "Polycab",
+    "price": 95,
+    "mrpPrice": 125,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "Assorted 5-Pack",
+      "Black 5-Pack"
+    ],
+    "description": "Self-extinguishing, high-dielectric PVC insulation tape pack suitable for wire splicing and color coding.",
+    "images": [
+      "/images/products/accessories.svg"
+    ],
+    "specs": {
+      "Width": "18 mm",
+      "Length": "7m / Roll",
+      "Dielectric": "40 kV/mm"
+    },
+    "createdAt": "2026-12-01T10:40:00.000Z",
+    "updatedAt": "2026-12-01T10:40:00.000Z"
+  },
+  {
+    "id": "EL-1010",
+    "name": "3.15 uF Ceiling Fan Capacitor (440V AC)",
+    "category": "Other Spare Parts",
+    "categoryId": "other-spare-parts",
+    "brand": "Havells",
+    "price": 55,
+    "mrpPrice": 70,
+    "availability": "Limited Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "2.50 uF",
+      "3.15 uF",
+      "4.00 uF"
+    ],
+    "description": "Self-healing metallized polypropylene (MPP) ceiling fan capacitor rated at 440V AC with insulated dual leads.",
+    "images": [
+      "/images/products/spare-parts.svg"
+    ],
+    "specs": {
+      "Capacitance": "3.15 uF",
+      "Voltage": "440V AC",
+      "Frequency": "50 Hz"
+    },
+    "createdAt": "2026-12-01T10:45:00.000Z",
+    "updatedAt": "2026-12-01T10:45:00.000Z"
+  },
+  {
+    "id": "EL-1011",
+    "name": "2.5 sq.mm FRLS Copper Cable (90m Coil)",
+    "category": "Wires & Cables",
+    "categoryId": "wires-cables",
+    "brand": "Polycab",
+    "price": 2580,
+    "mrpPrice": 2990,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "Red",
+      "Black",
+      "Yellow"
+    ],
+    "description": "Flame-retardant low-smoke (FRLS) 2.5 sq.mm pure copper building wire engineered for ACs and heavy power circuits.",
+    "images": [
+      "/images/products/wire-coil.svg"
+    ],
+    "specs": {
+      "Cross Section": "2.5 sq.mm",
+      "Length": "90 Meters",
+      "Insulation": "FRLS PVC"
+    },
+    "createdAt": "2026-12-01T10:50:00.000Z",
+    "updatedAt": "2026-12-01T10:50:00.000Z"
+  },
+  {
+    "id": "EL-1012",
+    "name": "40A 30mA RCCB Residual Current Breaker",
+    "category": "MCB & Circuit Breakers",
+    "categoryId": "mcb-circuit-breakers",
+    "brand": "L&T",
+    "price": 1890,
+    "mrpPrice": 2350,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": false,
+    "variants": [
+      "25A 30mA",
+      "40A 30mA"
+    ],
+    "description": "Life-saving 40A 2-Pole 30mA Earth Leakage RCCB that trips instantly on earth fault or electric shock hazards.",
+    "images": [
+      "/images/products/mcb-breaker.svg"
+    ],
+    "specs": {
+      "Rated Current": "40A",
+      "Sensitivity": "30mA",
+      "Poles": "2 Pole"
+    },
+    "createdAt": "2026-12-02T09:15:00.000Z",
+    "updatedAt": "2026-12-02T09:15:00.000Z"
+  },
+  {
+    "id": "EL-1013",
+    "name": "20W 4-Feet LED Batten Tube Light",
+    "category": "LED Lights",
+    "categoryId": "led-lights",
+    "brand": "Syska",
+    "price": 265,
+    "mrpPrice": 350,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": true,
+    "variants": [
+      "20W Cool White",
+      "20W Warm White"
+    ],
+    "description": "Slim 20W 4-feet polycarbonate LED batten tube light delivering 2000 lumens of uniform glare-free illumination.",
+    "images": [
+      "/images/products/led-bulb.svg"
+    ],
+    "specs": {
+      "Wattage": "20W",
+      "Length": "4 Feet",
+      "Luminous Flux": "2000 lm"
+    },
+    "createdAt": "2026-12-02T09:20:00.000Z",
+    "updatedAt": "2026-12-02T09:20:00.000Z"
+  },
+  {
+    "id": "EL-1014",
+    "name": "4-Way Extension Spike Guard (2m Cord)",
+    "category": "Electrical Accessories",
+    "categoryId": "electrical-accessories",
+    "brand": "Anchor",
+    "price": 420,
+    "mrpPrice": 550,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "4-Way 2m",
+      "6-Way 3m"
+    ],
+    "description": "4-socket surge and spike protector power strip with master switch, LED indicator, and 2-meter heavy-duty 3-core cord.",
+    "images": [
+      "/images/products/accessories.svg"
+    ],
+    "specs": {
+      "Sockets": "4 Universal",
+      "Cord Length": "2 Meters",
+      "Max Load": "1500W"
+    },
+    "createdAt": "2026-12-02T09:35:00.000Z",
+    "updatedAt": "2026-12-02T09:35:00.000Z"
+  },
+  {
+    "id": "EL-1015",
+    "name": "B22 Angle Batten Lamp Holder",
+    "category": "Plugs & Holders",
+    "categoryId": "plugs-holders",
+    "brand": "Syska",
+    "price": 60,
+    "mrpPrice": 80,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "Angle Holder",
+      "Straight Holder"
+    ],
+    "description": "Heat-resistant polycarbonate B22 angle batten holder with brass-plated spring plungers and concealed terminal screws.",
+    "images": [
+      "/images/products/plug-holder.svg"
+    ],
+    "specs": {
+      "Cap Type": "B22",
+      "Mounting": "Wall / Batten",
+      "Rating": "6A 240V"
+    },
+    "createdAt": "2026-12-02T09:40:00.000Z",
+    "updatedAt": "2026-12-02T09:40:00.000Z"
+  },
+  {
+    "id": "EL-1016",
+    "name": "6A 5-Pin Multi-Socket Modular Outlet",
+    "category": "Sockets",
+    "categoryId": "sockets",
+    "brand": "GM Modular",
+    "price": 115,
+    "mrpPrice": 150,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "White",
+      "Graphite"
+    ],
+    "description": "Compact 2-module 6A 5-pin socket with safety shutters compatible with Indian 2-pin and 3-pin plugs.",
+    "images": [
+      "/images/products/socket.svg"
+    ],
+    "specs": {
+      "Current Rating": "6A",
+      "Module Size": "2M",
+      "Voltage": "240V AC"
+    },
+    "createdAt": "2026-12-02T09:45:00.000Z",
+    "updatedAt": "2026-12-02T09:45:00.000Z"
+  },
+  {
+    "id": "EL-1017",
+    "name": "18W Recessed Round LED Panel Light",
+    "category": "LED Lights",
+    "categoryId": "led-lights",
+    "brand": "Philips",
+    "price": 395,
+    "mrpPrice": 520,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "Cool White 6500K",
+      "Neutral White 4000K"
+    ],
+    "description": "Slim 18W false-ceiling recessed LED panel light with external constant-current driver and 2.5kV surge protection.",
+    "images": [
+      "/images/products/led-bulb.svg"
+    ],
+    "specs": {
+      "Wattage": "18W",
+      "Cutout Size": "200 mm",
+      "Luminous Flux": "1800 lm"
+    },
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "EL-1018",
+    "name": "6A 2-Way Modular Staircase Switch",
+    "category": "Modular Switches",
+    "categoryId": "modular-switches",
+    "brand": "Anchor",
+    "price": 82,
+    "mrpPrice": 110,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": true,
+    "variants": [
+      "White",
+      "Matte Grey"
+    ],
+    "description": "6A 2-way modular staircase switch with silent rocker mechanism and brass terminal screws.",
+    "images": [
+      "/images/products/modular-switch.svg"
+    ],
+    "specs": {
+      "Current Rating": "6A",
+      "Switch Type": "2-Way",
+      "Module Size": "1M"
+    },
+    "createdAt": "2026-12-03T10:05:00.000Z",
+    "updatedAt": "2026-12-03T10:05:00.000Z"
+  },
+  {
+    "id": "EL-1019",
+    "name": "12-Module Metal Concealed Switch Box",
+    "category": "Switch Boards",
+    "categoryId": "switch-boards",
+    "brand": "Legrand",
+    "price": 245,
+    "mrpPrice": 310,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "8 Module",
+      "12 Module"
+    ],
+    "description": "Galvanized steel 12-module concealed mounting box with earthing screw and multi-knockout cable entries.",
+    "images": [
+      "/images/products/switch-board.svg"
+    ],
+    "specs": {
+      "Modules": "12 Module",
+      "Material": "Galvanized Steel",
+      "Earthing": "Brass Terminal"
+    },
+    "createdAt": "2026-12-03T10:10:00.000Z",
+    "updatedAt": "2026-12-03T10:10:00.000Z"
+  },
+  {
+    "id": "EL-1020",
+    "name": "Digital LCD Clamp Multimeter (AC/DC)",
+    "category": "Other Spare Parts",
+    "categoryId": "other-spare-parts",
+    "brand": "Schneider",
+    "price": 890,
+    "mrpPrice": 1150,
+    "availability": "In Stock",
+    "featured": true,
+    "trending": true,
+    "variants": [
+      "Standard Probe",
+      "With Carry Pouch"
+    ],
+    "description": "Portable digital clamp meter for measuring AC current, AC/DC voltage, resistance, and continuity testing.",
+    "images": [
+      "/images/products/spare-parts.svg"
+    ],
+    "specs": {
+      "AC Current": "0 - 400A",
+      "Voltage": "600V AC/DC",
+      "Display": "Backlit LCD"
+    },
+    "createdAt": "2026-12-03T10:15:00.000Z",
+    "updatedAt": "2026-12-03T10:15:00.000Z"
+  },
+  {
+    "id": "EL-1021",
+    "name": "20A Industrial 3-Pin Metal Clad Socket",
+    "category": "Sockets",
+    "categoryId": "sockets",
+    "brand": "L&T",
+    "price": 460,
+    "mrpPrice": 580,
+    "availability": "Limited Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "20A 2P+E",
+      "32A 2P+E"
+    ],
+    "description": "Heavy-duty die-cast aluminum 20A industrial socket with hinged weatherproof lid for workshops and motors.",
+    "images": [
+      "/images/products/socket.svg"
+    ],
+    "specs": {
+      "Current Rating": "20A",
+      "Body": "Die-Cast Aluminum",
+      "Protection": "IP44"
+    },
+    "createdAt": "2026-12-03T10:20:00.000Z",
+    "updatedAt": "2026-12-03T10:20:00.000Z"
+  },
+  {
+    "id": "EL-1022",
+    "name": "32A DP Main Isolator Switch",
+    "category": "Switches",
+    "categoryId": "switches",
+    "brand": "Havells",
+    "price": 235,
+    "mrpPrice": 295,
+    "availability": "In Stock",
+    "featured": false,
+    "trending": false,
+    "variants": [
+      "32A DP"
+    ],
+    "description": "Heavy-duty 32A Double Pole main isolator switch with bright neon indicator for geysers, ACs, and sub-main boards.",
+    "images": [
+      "/images/products/switch-6a.svg"
+    ],
+    "specs": {
+      "Current Rating": "32A",
+      "Poles": "Double Pole (DP)",
+      "Indicator": "Neon Lamp"
+    },
+    "createdAt": "2026-12-03T10:25:00.000Z",
+    "updatedAt": "2026-12-03T10:25:00.000Z"
+  }
+]

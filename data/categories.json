@@ -1,0 +1,12 @@
+[
+  { "id": "switches", "name": "Switches", "icon": "toggle" },
+  { "id": "switch-boards", "name": "Switch Boards", "icon": "grid" },
+  { "id": "modular-switches", "name": "Modular Switches", "icon": "sliders" },
+  { "id": "sockets", "name": "Sockets", "icon": "plug" },
+  { "id": "wires-cables", "name": "Wires & Cables", "icon": "cable" },
+  { "id": "led-lights", "name": "LED Lights", "icon": "bulb" },
+  { "id": "mcb-circuit-breakers", "name": "MCB & Circuit Breakers", "icon": "shield" },
+  { "id": "plugs-holders", "name": "Plugs & Holders", "icon": "outlet" },
+  { "id": "electrical-accessories", "name": "Electrical Accessories", "icon": "wrench" },
+  { "id": "other-spare-parts", "name": "Other Spare Parts", "icon": "cpu" }
+]

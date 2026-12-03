@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2547"/>
+      <stop offset="100%" stop-color="#09152b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0a1628" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bg)"/>
+  <circle cx="330" cy="60" r="90" fill="#0ea5e9" fill-opacity="0.06"/>
+  <circle cx="60" cy="270" r="70" fill="#0f2547" fill-opacity="0.05"/>
+  <g filter="url(#shadow)">
+    <circle cx="200" cy="160" r="88" fill="none" stroke="#0284c7" stroke-width="22"/>
+    <circle cx="200" cy="160" r="66" fill="none" stroke="#0ea5e9" stroke-width="14"/>
+    <circle cx="200" cy="160" r="50" fill="none" stroke="#38bdf8" stroke-width="8"/>
+    <path d="M265 215 L315 245" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+    <path d="M315 245 L335 257" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+    <rect x="155" y="138" width="90" height="44" rx="6" fill="url(#navy)"/>
+    <text x="200" y="165" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#38bdf8">1100V FR</text>
+  </g>
+  <rect x="20" y="20" rx="6" ry="6" width="120" height="24" fill="#0a1628" fill-opacity="0.08"/>
+  <text x="30" y="36" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#0f2547" letter-spacing="0.6">FR PVC 90M</text>
+</svg>

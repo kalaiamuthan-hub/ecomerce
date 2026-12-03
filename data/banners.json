@@ -1,0 +1,22 @@
+[
+  {
+    "id": "BNR-1",
+    "title": "Modular Switches & Boards — Up to 25% Off MRP",
+    "subtitle": "Anchor, Legrand & GM Modular spares ready for instant WhatsApp order.",
+    "badge": "MEGA ELECTRICAL DEALS",
+    "ctaText": "Shop Switches",
+    "ctaLink": "/products?category=Modular+Switches",
+    "image": "/images/hero-electrical.jpg",
+    "active": true
+  },
+  {
+    "id": "BNR-2",
+    "title": "FR Copper Wires & MCB Circuit Protection",
+    "subtitle": "Finolex, Polycab & Schneider genuine industrial and home wiring spares.",
+    "badge": "SAFETY FIRST",
+    "ctaText": "Explore MCBs & Wires",
+    "ctaLink": "/products?category=MCB+%26+Circuit+Breakers",
+    "image": "/images/hero-electrical.jpg",
+    "active": true
+  }
+]
