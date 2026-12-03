@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Admin role registry (managed only via Console or Admin SDK)
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Public catalog read; Admin-only write with input validation
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.category is string
+        && request.resource.data.brand is string;
+      allow delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /brands/{brandId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer isolation: customers can only read/write their own profile
+    match /customers/{uid} {
+      allow read, write: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Orders: isolated per customer; anyone can create a WhatsApp enquiry with Awaiting status
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create: if request.resource.data.status == 'Awaiting WhatsApp Confirmation'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.grandTotal is number
+        && request.resource.data.grandTotal >= 0
+        && (
+          request.resource.data.customerId == null ||
+          (isSignedIn() && request.resource.data.customerId == request.auth.uid)
+        );
+      allow update, delete: if isAdmin();
+    }
+  }
+}
